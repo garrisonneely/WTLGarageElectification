@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Board-review proposal from the Watertower Lofts Garage Electrification Committee.">
+  <title>Garage Electrification | Board Review</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1d2b37;
+      --muted: #526273;
+      --navy: #18384f;
+      --blue: #28708b;
+      --pale: #edf4f6;
+      --line: #d7e0e5;
+      --gold: #a76b17;
+      --gold-pale: #fff7e8;
+      --green: #2f6957;
+      --green-pale: #edf6f1;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #e9eef1;
+      color: var(--ink);
+      font: 16px/1.58 "Aptos", "Segoe UI", Arial, sans-serif;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .print-button {
+      border: 0;
+      border-radius: 6px;
+      background: var(--navy);
+      color: white;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 700;
+      padding: 10px 18px;
+    }
+
+    .page {
+      width: min(100% - 32px, 900px);
+      margin: 0 auto 36px;
+      padding: 64px 72px 56px;
+      background: white;
+      box-shadow: 0 8px 30px rgb(22 46 61 / 12%);
+    }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--blue);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 { color: var(--navy); line-height: 1.2; }
+    h1 {
+      max-width: 700px;
+      margin: 0;
+      font-size: clamp(2.2rem, 5vw, 3.25rem);
+      letter-spacing: -0.035em;
+    }
+
+    .subtitle {
+      max-width: 650px;
+      margin: 16px 0 0;
+      color: var(--muted);
+      font-size: 1.13rem;
+    }
+
+    .byline {
+      margin: 22px 0 0;
+      color: var(--muted);
+      font-size: 0.91rem;
+      font-weight: 650;
+    }
+
+    .rule {
+      height: 4px;
+      margin: 34px 0;
+      border: 0;
+      background: linear-gradient(90deg, var(--blue) 0 22%, var(--line) 22% 100%);
+    }
+
+    section { margin: 34px 0; }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.45rem;
+      letter-spacing: -0.015em;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+    }
+
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 8px 0 0; padding-left: 1.35rem; }
+    li { margin: 0 0 7px; padding-left: 3px; }
+    strong { color: #172f40; }
+
+    .decision {
+      margin: 28px 0;
+      padding: 22px 24px;
+      border-top: 3px solid var(--blue);
+      background: var(--pale);
+    }
+
+    .decision h2 { margin-bottom: 8px; }
+    .decision p:last-child { margin-bottom: 0; }
+
+    .callout {
+      margin: 18px 0;
+      padding: 16px 18px;
+      border: 1px solid #ecd7ad;
+      border-radius: 5px;
+      background: var(--gold-pale);
+    }
+
+    .callout strong { color: #71470e; }
+
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .principle {
+      padding: 15px;
+      border-top: 3px solid var(--blue);
+      background: #f5f8f9;
+    }
+
+    .principle p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+
+    .cost-table {
+      width: 100%;
+      margin: 16px 0 10px;
+      border-collapse: collapse;
+      font-size: 0.96rem;
+    }
+
+    .cost-table th, .cost-table td {
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .cost-table th {
+      background: var(--pale);
+      color: var(--navy);
+      font-size: 0.88rem;
+    }
+
+    .cost-table td:first-child { width: 27%; font-weight: 700; }
+    .estimate-note { color: var(--muted); font-size: 0.9rem; }
+
+    .phase {
+      position: relative;
+      margin: 20px 0;
+      padding: 20px 22px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      break-inside: avoid;
+    }
+
+    .phase-label {
+      display: inline-block;
+      margin-bottom: 7px;
+      color: var(--blue);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .gate {
+      margin-top: 14px;
+      padding: 11px 13px;
+      border-top: 1px solid #b9d5c8;
+      background: var(--green-pale);
+      font-size: 0.93rem;
+    }
+
+    .unknowns {
+      padding: 20px 22px;
+      background: #f5f8f9;
+      break-inside: avoid;
+    }
+
+    .closing {
+      margin-top: 34px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 680px) {
+      .page { width: 100%; margin: 0; padding: 36px 24px; }
+      .principles { grid-template-columns: 1fr; }
+      .cost-table th, .cost-table td { padding: 9px; }
+    }
+
+    @page { size: letter; margin: 0.65in; }
+
+    @media print {
+      body { background: white; font-size: 10.5pt; }
+      .toolbar { display: none; }
+      .page {
+        width: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+      h1 { font-size: 30pt; }
+      h2 { font-size: 15pt; }
+      section { margin: 22px 0; }
+      .decision, .callout, .principle, .phase, .unknowns {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      a { color: inherit; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <button class="print-button" type="button" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <main class="page">
+    <header>
+      <p class="eyebrow">Watertower Lofts · Board Review</p>
+      <h1>A phased path to more garage EV charging</h1>
+      <p class="byline">Prepared by the Garage Electrification Committee</p>
+    </header>
+
+    <hr class="rule">
+
+    <div class="decision">
+      <h2>Decision recommended</h2>
+      <p><strong>Agree to advance the Phase 1 proposal</strong> and direct East-West to coordinate two prerequisites before any conversion or installation: a full electrician installation study and due diligence on whether the two existing L2 plugs may be changed without the owners’ agreement.</p>
+      <p>This is a request to proceed with evaluation and due diligence—not a conclusion that unilateral conversion is required, nor final authorization to construct or spend beyond a Board-approved scope and budget.</p>
+    </div>
+
+    <section>
+      <h2>Why this proposal</h2>
+      <p>The committee’s mission is to recommend a safe, fair, and scalable approach to resident EV charging. Current planning materials identify limited and unverified garage electrical capacity and extension-cord use that should be replaced with a permanent, code-compliant solution. A limited L1 program could address near-term charging needs while the building studies options for broader future capacity.</p>
+      <div class="principles">
+        <div class="principle">
+          <h3>Safety first</h3>
+          <p>Permanent installations, subject to electrician review, applicable permits, and inspection.</p>
+        </div>
+        <div class="principle">
+          <h3>Fair cost allocation</h3>
+          <p>Residents pay for their own new hookup; shared modification costs are proposed for recovery over time so that HOA never pays for Phase 1 implementation.</p>
+        </div>
+        <div class="principle">
+          <h3>Plan for growth</h3>
+          <p>Study building capacity first, then explore utility capacity for additional charging.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Phase 1 concept and preliminary costs</h2>
+      <p>Convert the two existing L2 plugs to L1 and make up to eight L1 charging hookups available in the garage <strong>in total</strong>, including the two converted locations. On that assumption, up to six additional resident hookups could be added. The final number and design depend on the electrician’s study.</p>
+      <table class="cost-table">
+        <thead>
+          <tr><th>Cost item</th><th>Preliminary estimate</th><th>Proposed treatment</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Shared modification</td>
+            <td>$8,000 estimated</td>
+            <td>Estimated cost to modify the existing garage power infrastructure. The HOA account may cover any initial shortfall with full cost recovery through later installations.</td>
+          </tr>
+          <tr>
+            <td>New resident hookup</td>
+            <td>$2,000 estimated per installation</td>
+            <td>Each new participating resident pays the cost of their own hookup and their portion of the shared modifications.</td>
+          </tr>
+          <tr>
+            <td>Two existing L2 owners</td>
+            <td>No new hookup payment assumed</td>
+            <td>They would be provided L1 charging and would not contribute to the $8,000 modification cost, assuming their existing infrastructure can be reused.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Phased roadmap</h2>
+      <article class="phase">
+        <span class="phase-label">Phase 1 · Proposed near-term program</span>
+        <h3>Study, resolve owner-rights questions, then determine whether to proceed</h3>
+        <p><strong>Prerequisite — full installation study by an electrician.</strong> Before any conversion or new hookup, the electrician should assess the proposed installation as a whole and document site conditions, electrical capacity for up to eight total L1 locations, circuit and panel requirements, routing and reuse feasibility, safety and code requirements, permits and inspections, itemized costs, and implementation scope. Confirm specifically whether the two existing L2 owners’ infrastructure can be reused for L1.</p>
+        <p><strong>In parallel, East-West should conduct owner-rights due diligence</strong> on whether the two L2 plugs can be changed without owner agreement, if they don't want to comply. Review relevant ownership interests, governing documents, existing agreements, and any other applicable requirements; report the findings to the Board.</p>
+        <p>If both the technical study and due diligence support proceeding, return to the Board with the final design, costs, allocation terms, and required approvals before construction.</p>
+        <div class="gate"><strong>Gate:</strong> No conversion or hookup work until feasibility, capacity, safety, code/permit requirements, infrastructure reuse, owner-rights questions, and Board authorization are addressed.</div>
+      </article>
+
+      <article class="phase">
+        <span class="phase-label">Phase 2 · Building capacity expansion</span>
+        <h3>Study available building capacity and the cost to extend it to the garage</h3>
+        <p>Commission a load study to determine whether additional building capacity is available beyond the Phase 1 proposal, how much could be allocated to garage charging, and what it would cost to deliver that capacity to the garage for more plugs and charging infrastructure. Bring the findings and estimate back to the Board for review before authorizing expansion.</p>
+        <div class="gate"><strong>Gate:</strong> Define the available capacity and a priced, technically reviewed option before deciding whether to expand within the building.</div>
+      </article>
+
+      <article class="phase">
+        <span class="phase-label">Phase 3 · Utility capacity</span>
+        <h3>Ask Xcel whether additional power can be provided</h3>
+        <p>Through East-West, ask Xcel whether additional power can be made available to the garage to support more plugs and charging infrastructure. Request the applicable process, constraints, costs, and timing if additional capacity is possible.</p>
+        <div class="gate"><strong>Gate:</strong> Treat utility capacity, upgrades, cost, and schedule as unknown until Xcel provides information; return any resulting options to the Board.</div>
+      </article>
+    </section>
+
+    <section>
+      <h2>Committee role</h2>
+      <p>The Garage Electrification Committee is advisory. It recommends options and reports findings; the Board retains authority over spending, policy, and construction direction. East-West is the proposed coordinator for electrician access and utility or building-record requests.</p>
+    </section>
+
+    <footer class="closing">
+      <p><strong>Committee recommendation:</strong> Advance Phase 1 evaluation now, with the full electrician installation study and East-West’s owner-rights due diligence as prerequisites to any physical work. Use the resulting verified scope, costs, and findings for a separate construction decision.</p>
+    </footer>
+  </main>
+</body>
+</html>
